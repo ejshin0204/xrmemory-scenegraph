@@ -87,3 +87,15 @@ flowchart LR
 | `tools/aria/` | 생성·받아쓰기 스크립트 |
 | `viewer/index.html` | 추출 과정 시각화 (`python3 -m http.server` 후 `/viewer/`) |
 | `docs/aria-extraction.md` | 추출 방법, 스키마 확장, 가정 |
+
+## 실제 녹화 예시: Aria 261203 (유니티 포함)
+
+실물 제어판과 유니티 절단기를 함께 쓴 정상 절차 3회(2026-12-03)의 씬그래프다. 실물 키 → 논리 버튼 → 유니티 버튼을 관계로 잇고, 누름의 결과를 제어판과 유니티로 나눠 기록한다.
+
+| 파일 (`examples/aria_261203_unity/`) | 길이 | states | events | 구술 | UPDATE |
+|---|---|---|---|---|---|
+| `trial1.scenegraph.json` | 5:18 | 22 | 100 | 22 | 142 |
+| `trial2.scenegraph.json` | 4:40 | 20 | 77 | 15 | 110 |
+| `trial3.scenegraph.json` | 2:16 | 23 | 37 | 0 | 58 |
+
+스키마 확장과 한계는 각 파일의 `metadata.schema_extensions`, `metadata.limits`에 있다. 유니티 상태는 실행 로그가 아닌 영상 판독값이고 버튼 대응표는 확정 전이다. Claude가 사후 추출했으며 사람의 검수 전이다.
