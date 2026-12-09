@@ -1,5 +1,7 @@
 # 공간 구조와 기록 형식
 
+합성 예시 `p4_cutting_error` 기준의 설명이다. 실제 녹화 예시까지 포함한 전체 노드·엣지 정의는 [structure.md](structure.md)에 있다.
+
 ## 기본 원칙
 
 제어판은 MACHINE_1, 화면은 SCREEN_1, 작업자는 HUMAN_1, 버튼은 BTN_* ID를 사용한다. 작업자는 objects에 넣지 않는다. 밸브 상태는 SCREEN_1의 화면 표시값으로 기록한다.

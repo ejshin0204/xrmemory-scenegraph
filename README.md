@@ -2,7 +2,57 @@
 
 제어판의 공간 구성과 작업자의 관찰·판단·조작 기록을 연결하는 데이터 구조
 
-## 구조
+## 전체 구조
+
+씬그래프 JSON 하나는 시행 한 번이다. 노드는 공간·시간·판단의 세 부분에 속하고, 엣지는 공간 관계(`relations`), 노드 간 참조(`*_id`), 판단 엣지(`NEXT`·`UPDATE`) 세 계열이다. 노드와 엣지의 속성 전체는 [docs/structure.md](docs/structure.md)에 있다.
+
+```mermaid
+flowchart LR
+    subgraph SP["공간"]
+        PK["Object · physical<br/>실물 키·LCD"] -->|actuates| LB["Object · logical<br/>버튼 기능·영역"]
+        LB -->|represented_by| UO["Object · unity<br/>유니티 버튼·토치"]
+    end
+    subgraph TM["시간"]
+        H["Human"]
+        ST["State (구간)"]
+        EV["Event (시점)"]
+        OB["Observation"]
+        IN["Interpretation"]
+    end
+    subgraph DC["판단"]
+        DP["DecisionPoint DP1~DP5"] -->|NEXT| DP
+        DP -->|UPDATE| DR["DecisionRecord"]
+    end
+    EV -->|actor_id| H
+    EV -->|target_id| LB
+    EV -->|effects| ST
+    ST -->|object_id| UO
+    OB -->|related_event_id| EV
+    IN -->|selected_action_id| EV
+    DR -.->|evidence_refs| EV & ST & OB & IN
+```
+
+| 노드 | 저장 위치 | 핵심 속성 |
+|---|---|---|
+| Object | `objects[]` | `id`, `type`, `name`, `realm`, `Affordance`, `Geometry` |
+| Human | `humans[]` | `id`, `type`, `role` |
+| State | `states[]` | `object_id`, `attribute`, `value`, `start_ms`, `end_ms`, `task_state` |
+| Event | `events[]` | `type`, `time_ms`, `actor_id`, `target_id`, `effects` |
+| Observation | `observations[]` | `actor_id`, `start_ms`, `end_ms`, `text`, `related_event_id` |
+| Interpretation | `interpretations[]` | `kind`, `text`, `stated_button_id`, `selected_action_id`, `severity` |
+| DecisionPoint | `decision_graph.nodes[]` | `id`, `required_state`, `target_state`, `latest_event_id` |
+| DecisionRecord | `decision_graph.edges[].records[]` | `time_ms`, `task_state`, `evidence_refs`, `inference` |
+
+| 공간 관계 | layer | 의미 |
+|---|---|---|
+| `part_of` | Semantic | 소속 (버튼 → 영역 → 제어판) |
+| `controls` | Functional | 눌러서 바꿈 (키 → LCD, 버튼 → 유니티 씬) |
+| `actuates` | Functional | 실물 키 → 버튼 기능 |
+| `represented_by` | Functional | 버튼 기능 → 유니티 객체 |
+| `acts_on` | Functional | 도구 → 대상 (토치 → 강판) |
+| `digital_counterpart_of` | Functional | 유니티 씬 → 실물 장비 |
+
+## 합성 예시의 구조 (p4_cutting_error)
 
 ```mermaid
 flowchart TD
