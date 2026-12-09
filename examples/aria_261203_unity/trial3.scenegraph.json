@@ -1,0 +1,3933 @@
+{
+  "scene_id": "aria_261203_unity",
+  "trial_id": "trial_3",
+  "scenario": "산소 절단 정상 절차 (실물 제어판 + 유니티 절단기)",
+  "objects": [
+    {
+      "id": "MACHINE_1",
+      "type": "control_panel",
+      "name": "제어판 (실물)",
+      "realm": "physical"
+    },
+    {
+      "id": "SCREEN_1",
+      "type": "screen",
+      "name": "제어판 LCD",
+      "realm": "physical"
+    },
+    {
+      "id": "PHYS_FKEY_ROW",
+      "type": "physical_key_group",
+      "name": "F키 열",
+      "realm": "physical"
+    },
+    {
+      "id": "PHYS_RIGHT_KEYPAD",
+      "type": "physical_key_group",
+      "name": "우측 키패드",
+      "realm": "physical"
+    },
+    {
+      "id": "SYSTEM_CONTROL_ZONE",
+      "type": "region",
+      "name": "시스템 제어 영역",
+      "realm": "logical"
+    },
+    {
+      "id": "OPERATION_CONTROL_ZONE",
+      "type": "region",
+      "name": "작업 제어 영역",
+      "realm": "logical"
+    },
+    {
+      "id": "GAS_CONTROL_ZONE",
+      "type": "region",
+      "name": "가스 제어 영역",
+      "realm": "logical"
+    },
+    {
+      "id": "ALARM_CONTROL_ZONE",
+      "type": "region",
+      "name": "알람 제어 영역",
+      "realm": "logical"
+    },
+    {
+      "id": "UNITY_SCENE",
+      "type": "virtual_scene",
+      "name": "유니티 절단기 씬",
+      "realm": "unity",
+      "note": "전방 LED 벽에 표시된 Unity 에디터 실행 화면 (프로젝트 MockupBleLink)"
+    },
+    {
+      "id": "U_GANTRY",
+      "type": "gantry",
+      "name": "갠트리",
+      "realm": "unity",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          -1.77,
+          1.49,
+          0.725
+        ],
+        "max": [
+          1.77,
+          1.75,
+          1.025
+        ]
+      }
+    },
+    {
+      "id": "U_TORCH_1",
+      "type": "torch",
+      "name": "토치 1",
+      "realm": "unity",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          -0.656,
+          1.47,
+          0.655
+        ],
+        "max": [
+          -0.496,
+          1.77,
+          0.715
+        ]
+      }
+    },
+    {
+      "id": "U_TORCH_2",
+      "type": "torch",
+      "name": "토치 2",
+      "realm": "unity",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          -0.106,
+          1.47,
+          0.655
+        ],
+        "max": [
+          0.054,
+          1.77,
+          0.715
+        ]
+      }
+    },
+    {
+      "id": "U_WORKPIECE",
+      "type": "workpiece",
+      "name": "강판",
+      "realm": "unity",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          -1.0,
+          0.62,
+          -1.5
+        ],
+        "max": [
+          1.0,
+          0.652,
+          1.5
+        ]
+      }
+    },
+    {
+      "id": "U_CONTROL_STATION",
+      "type": "control_station",
+      "name": "제어반",
+      "realm": "unity",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          1.92,
+          1.03,
+          0.015
+        ],
+        "max": [
+          2.16,
+          1.69,
+          0.635
+        ]
+      }
+    },
+    {
+      "id": "U_SCREEN",
+      "type": "screen",
+      "name": "콘솔 화면",
+      "realm": "unity",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          2.207,
+          1.411,
+          0.095
+        ],
+        "max": [
+          2.207,
+          1.629,
+          0.385
+        ]
+      }
+    },
+    {
+      "id": "U_OPERATION_PANEL",
+      "type": "control_panel",
+      "name": "조작 패널",
+      "realm": "unity",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          2.161,
+          1.04,
+          0.025
+        ],
+        "max": [
+          2.161,
+          1.33,
+          0.625
+        ]
+      }
+    },
+    {
+      "id": "U_SIGNAL_TOWER",
+      "type": "signal_tower",
+      "name": "경광등",
+      "realm": "unity",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          1.635,
+          2.04,
+          0.59
+        ],
+        "max": [
+          1.705,
+          2.23,
+          0.66
+        ]
+      }
+    },
+    {
+      "id": "U_GUIDE",
+      "type": "text_panel",
+      "name": "절차 안내문",
+      "realm": "unity",
+      "Geometry": null
+    },
+    {
+      "id": "BTN_SYSTEM_ACTIVATE",
+      "type": "button",
+      "name": "시스템 활성화",
+      "realm": "logical",
+      "Affordance": {
+        "action": "press"
+      }
+    },
+    {
+      "id": "U_Key_F1",
+      "type": "virtual_button",
+      "name": "시스템 활성화 (Key_F1)",
+      "realm": "unity",
+      "unity_path": "/OxyCutStation_v0.3/Gantry/ControlStation/CNC_ControlPanel/Monitor_Unit/Key_F1",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          2.203,
+          1.367,
+          0.116
+        ],
+        "max": [
+          2.211,
+          1.384,
+          0.135
+        ]
+      }
+    },
+    {
+      "id": "PHYS_KEY_F1",
+      "type": "physical_key",
+      "name": "F키 열 F1",
+      "realm": "physical",
+      "lcd_text": "F1"
+    },
+    {
+      "id": "BTN_LOAD_ALIGN",
+      "type": "button",
+      "name": "조건 로드·정렬",
+      "realm": "logical",
+      "Affordance": {
+        "action": "press"
+      }
+    },
+    {
+      "id": "U_Key_F2",
+      "type": "virtual_button",
+      "name": "조건 로드·정렬 (Key_F2)",
+      "realm": "unity",
+      "unity_path": "/OxyCutStation_v0.3/Gantry/ControlStation/CNC_ControlPanel/Monitor_Unit/Key_F2",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          2.203,
+          1.367,
+          0.142
+        ],
+        "max": [
+          2.211,
+          1.384,
+          0.161
+        ]
+      }
+    },
+    {
+      "id": "PHYS_KEY_F2",
+      "type": "physical_key",
+      "name": "F키 열 F2",
+      "realm": "physical",
+      "lcd_text": "F2"
+    },
+    {
+      "id": "BTN_IGNITION",
+      "type": "button",
+      "name": "점화",
+      "realm": "logical",
+      "Affordance": {
+        "action": "press"
+      }
+    },
+    {
+      "id": "U_Btn_Gas_ON",
+      "type": "virtual_button",
+      "name": "점화 (Btn_Gas_ON)",
+      "realm": "unity",
+      "unity_path": "/OxyCutStation_v0.3/Gantry/ControlStation/CNC_ControlPanel/Operation_Panel/Btn_Gas_ON",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          2.163,
+          1.144,
+          0.271
+        ],
+        "max": [
+          2.175,
+          1.166,
+          0.299
+        ]
+      }
+    },
+    {
+      "id": "PHYS_KEY_IGNITING",
+      "type": "physical_key",
+      "name": "파란 키 1행 왼쪽",
+      "realm": "physical",
+      "lcd_text": "IGNITING"
+    },
+    {
+      "id": "BTN_PREHEAT_START",
+      "type": "button",
+      "name": "예열 개시",
+      "realm": "logical",
+      "Affordance": {
+        "action": "press"
+      }
+    },
+    {
+      "id": "U_Btn_Cut_Preheat",
+      "type": "virtual_button",
+      "name": "예열 개시 (Btn_Cut_Preheat)",
+      "realm": "unity",
+      "unity_path": "/OxyCutStation_v0.3/Gantry/ControlStation/CNC_ControlPanel/Operation_Panel/Btn_Cut_Preheat",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          2.163,
+          1.169,
+          0.567
+        ],
+        "max": [
+          2.175,
+          1.191,
+          0.593
+        ]
+      }
+    },
+    {
+      "id": "PHYS_KEY_PRCTRL",
+      "type": "physical_key",
+      "name": "파란 키 1행 오른쪽",
+      "realm": "physical",
+      "lcd_text": "PRCTRL"
+    },
+    {
+      "id": "BTN_PIERCE_START",
+      "type": "button",
+      "name": "천공 시작",
+      "realm": "logical",
+      "Affordance": {
+        "action": "press"
+      }
+    },
+    {
+      "id": "U_Btn_Cut_Pierce",
+      "type": "virtual_button",
+      "name": "천공 시작 (Btn_Cut_Pierce)",
+      "realm": "unity",
+      "unity_path": "/OxyCutStation_v0.3/Gantry/ControlStation/CNC_ControlPanel/Operation_Panel/Btn_Cut_Pierce",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          2.163,
+          1.129,
+          0.527
+        ],
+        "max": [
+          2.175,
+          1.151,
+          0.553
+        ]
+      }
+    },
+    {
+      "id": "PHYS_KEY_PREHEA",
+      "type": "physical_key",
+      "name": "파란 키 3행 왼쪽",
+      "realm": "physical",
+      "lcd_text": "PREHEA"
+    },
+    {
+      "id": "BTN_AUTO_RUN",
+      "type": "button",
+      "name": "자동절단",
+      "realm": "logical",
+      "Affordance": {
+        "action": "press"
+      }
+    },
+    {
+      "id": "U_Btn_Cut_Start",
+      "type": "virtual_button",
+      "name": "자동절단 (Btn_Cut_Start)",
+      "realm": "unity",
+      "unity_path": "/OxyCutStation_v0.3/Gantry/ControlStation/CNC_ControlPanel/Operation_Panel/Btn_Cut_Start",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          2.163,
+          1.169,
+          0.527
+        ],
+        "max": [
+          2.175,
+          1.191,
+          0.553
+        ]
+      }
+    },
+    {
+      "id": "PHYS_KEY_CUTTING",
+      "type": "physical_key",
+      "name": "파란 키 2행 오른쪽",
+      "realm": "physical",
+      "lcd_text": "CUTTING"
+    },
+    {
+      "id": "BTN_CUTTING_OXYGEN_OFF",
+      "type": "button",
+      "name": "절단산소 차단",
+      "realm": "logical",
+      "Affordance": {
+        "action": "press"
+      }
+    },
+    {
+      "id": "U_Btn_Cut_Stop",
+      "type": "virtual_button",
+      "name": "절단산소 차단 (Btn_Cut_Stop)",
+      "realm": "unity",
+      "unity_path": "/OxyCutStation_v0.3/Gantry/ControlStation/CNC_ControlPanel/Operation_Panel/Btn_Cut_Stop",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          2.163,
+          1.129,
+          0.567
+        ],
+        "max": [
+          2.175,
+          1.151,
+          0.593
+        ]
+      }
+    },
+    {
+      "id": "PHYS_KEY_CLOSE",
+      "type": "physical_key",
+      "name": "빨간 사각 키 3행 오른쪽",
+      "realm": "physical",
+      "lcd_text": "CLOSE"
+    },
+    {
+      "id": "BTN_PREHEAT_GAS_OFF",
+      "type": "button",
+      "name": "예열가스 차단",
+      "realm": "logical",
+      "Affordance": {
+        "action": "press"
+      }
+    },
+    {
+      "id": "U_Btn_Gas_OFF",
+      "type": "virtual_button",
+      "name": "예열가스 차단 (Btn_Gas_OFF)",
+      "realm": "unity",
+      "unity_path": "/OxyCutStation_v0.3/Gantry/ControlStation/CNC_ControlPanel/Operation_Panel/Btn_Gas_OFF",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          2.163,
+          1.144,
+          0.311
+        ],
+        "max": [
+          2.175,
+          1.166,
+          0.339
+        ]
+      }
+    },
+    {
+      "id": "BTN_STOP",
+      "type": "button",
+      "name": "정지",
+      "realm": "logical",
+      "Affordance": {
+        "action": "press"
+      }
+    },
+    {
+      "id": "U_Btn_Jog_Stop",
+      "type": "virtual_button",
+      "name": "정지 (Btn_Jog_Stop)",
+      "realm": "unity",
+      "unity_path": "/OxyCutStation_v0.3/Gantry/ControlStation/CNC_ControlPanel/Operation_Panel/Btn_Jog_Stop",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          2.163,
+          1.204,
+          0.072
+        ],
+        "max": [
+          2.175,
+          1.226,
+          0.098
+        ]
+      }
+    },
+    {
+      "id": "BTN_SYSTEM_DEACTIVATE",
+      "type": "button",
+      "name": "시스템 비활성화",
+      "realm": "logical",
+      "Affordance": {
+        "action": "press"
+      }
+    },
+    {
+      "id": "U_Btn_Power_OFF",
+      "type": "virtual_button",
+      "name": "시스템 비활성화 (Btn_Power_OFF)",
+      "realm": "unity",
+      "unity_path": "/OxyCutStation_v0.3/Gantry/ControlStation/CNC_ControlPanel/Monitor_Unit/Btn_Power_OFF",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          2.204,
+          1.539,
+          0.036
+        ],
+        "max": [
+          2.216,
+          1.561,
+          0.064
+        ]
+      }
+    },
+    {
+      "id": "BTN_ACK",
+      "type": "button",
+      "name": "알람 확인",
+      "realm": "logical",
+      "Affordance": {
+        "action": "press"
+      }
+    },
+    {
+      "id": "U_Key_CAN",
+      "type": "virtual_button",
+      "name": "알람 확인 (Key_CAN)",
+      "realm": "unity",
+      "unity_path": "/OxyCutStation_v0.3/Gantry/ControlStation/CNC_ControlPanel/Keypad_Unit/Key_CAN",
+      "Geometry": {
+        "frame_id": "UNITY_WORLD",
+        "unit": "m",
+        "source": "로컬 빌드 OxyCutStation_v0.3 정지 자세",
+        "min": [
+          2.206,
+          1.46,
+          0.548
+        ],
+        "max": [
+          2.214,
+          1.481,
+          0.572
+        ]
+      }
+    }
+  ],
+  "humans": [
+    {
+      "id": "HUMAN_1",
+      "type": "Human",
+      "role": null,
+      "role_status": "UNKNOWN"
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation_01",
+      "source": "SCREEN_1",
+      "type": "part_of",
+      "target": "MACHINE_1",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_02",
+      "source": "PHYS_FKEY_ROW",
+      "type": "part_of",
+      "target": "MACHINE_1",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_03",
+      "source": "PHYS_RIGHT_KEYPAD",
+      "type": "part_of",
+      "target": "MACHINE_1",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_04",
+      "source": "SYSTEM_CONTROL_ZONE",
+      "type": "part_of",
+      "target": "MACHINE_1",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_05",
+      "source": "OPERATION_CONTROL_ZONE",
+      "type": "part_of",
+      "target": "MACHINE_1",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_06",
+      "source": "GAS_CONTROL_ZONE",
+      "type": "part_of",
+      "target": "MACHINE_1",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_07",
+      "source": "ALARM_CONTROL_ZONE",
+      "type": "part_of",
+      "target": "MACHINE_1",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_08",
+      "source": "U_GANTRY",
+      "type": "part_of",
+      "target": "UNITY_SCENE",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_09",
+      "source": "U_WORKPIECE",
+      "type": "part_of",
+      "target": "UNITY_SCENE",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_10",
+      "source": "U_GUIDE",
+      "type": "part_of",
+      "target": "UNITY_SCENE",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_11",
+      "source": "U_TORCH_1",
+      "type": "part_of",
+      "target": "U_GANTRY",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_12",
+      "source": "U_TORCH_2",
+      "type": "part_of",
+      "target": "U_GANTRY",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_13",
+      "source": "U_CONTROL_STATION",
+      "type": "part_of",
+      "target": "U_GANTRY",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_14",
+      "source": "U_SIGNAL_TOWER",
+      "type": "part_of",
+      "target": "U_GANTRY",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_15",
+      "source": "U_SCREEN",
+      "type": "part_of",
+      "target": "U_CONTROL_STATION",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_16",
+      "source": "U_OPERATION_PANEL",
+      "type": "part_of",
+      "target": "U_CONTROL_STATION",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_17",
+      "source": "U_TORCH_1",
+      "type": "acts_on",
+      "target": "U_WORKPIECE",
+      "layer": "Functional"
+    },
+    {
+      "id": "relation_18",
+      "source": "UNITY_SCENE",
+      "type": "digital_counterpart_of",
+      "target": "MACHINE_1",
+      "layer": "Functional",
+      "status": "ASSUMED"
+    },
+    {
+      "id": "relation_19",
+      "source": "BTN_SYSTEM_ACTIVATE",
+      "type": "part_of",
+      "target": "SYSTEM_CONTROL_ZONE",
+      "layer": "Semantic",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_20",
+      "source": "BTN_SYSTEM_ACTIVATE",
+      "type": "represented_by",
+      "target": "U_Key_F1",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP",
+      "note": "xrmemory_button_map.json (proposed, 확정 전)"
+    },
+    {
+      "id": "relation_21",
+      "source": "U_Key_F1",
+      "type": "part_of",
+      "target": "U_CONTROL_STATION",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_22",
+      "source": "BTN_SYSTEM_ACTIVATE",
+      "type": "controls",
+      "target": "UNITY_SCENE",
+      "layer": "Functional",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_23",
+      "source": "PHYS_KEY_F1",
+      "type": "part_of",
+      "target": "PHYS_FKEY_ROW",
+      "layer": "Semantic",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_24",
+      "source": "PHYS_KEY_F1",
+      "type": "controls",
+      "target": "SCREEN_1",
+      "layer": "Functional",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_25",
+      "source": "PHYS_KEY_F1",
+      "type": "actuates",
+      "target": "BTN_SYSTEM_ACTIVATE",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_26",
+      "source": "BTN_LOAD_ALIGN",
+      "type": "part_of",
+      "target": "OPERATION_CONTROL_ZONE",
+      "layer": "Semantic",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_27",
+      "source": "BTN_LOAD_ALIGN",
+      "type": "represented_by",
+      "target": "U_Key_F2",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP",
+      "note": "xrmemory_button_map.json (proposed, 확정 전)"
+    },
+    {
+      "id": "relation_28",
+      "source": "U_Key_F2",
+      "type": "part_of",
+      "target": "U_CONTROL_STATION",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_29",
+      "source": "BTN_LOAD_ALIGN",
+      "type": "controls",
+      "target": "UNITY_SCENE",
+      "layer": "Functional",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_30",
+      "source": "PHYS_KEY_F2",
+      "type": "part_of",
+      "target": "PHYS_FKEY_ROW",
+      "layer": "Semantic",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_31",
+      "source": "PHYS_KEY_F2",
+      "type": "controls",
+      "target": "SCREEN_1",
+      "layer": "Functional",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_32",
+      "source": "PHYS_KEY_F2",
+      "type": "actuates",
+      "target": "BTN_LOAD_ALIGN",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_33",
+      "source": "BTN_IGNITION",
+      "type": "part_of",
+      "target": "GAS_CONTROL_ZONE",
+      "layer": "Semantic",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_34",
+      "source": "BTN_IGNITION",
+      "type": "represented_by",
+      "target": "U_Btn_Gas_ON",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP",
+      "note": "xrmemory_button_map.json (proposed, 확정 전)"
+    },
+    {
+      "id": "relation_35",
+      "source": "U_Btn_Gas_ON",
+      "type": "part_of",
+      "target": "U_OPERATION_PANEL",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_36",
+      "source": "BTN_IGNITION",
+      "type": "controls",
+      "target": "UNITY_SCENE",
+      "layer": "Functional",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_37",
+      "source": "PHYS_KEY_IGNITING",
+      "type": "part_of",
+      "target": "PHYS_RIGHT_KEYPAD",
+      "layer": "Semantic",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_38",
+      "source": "PHYS_KEY_IGNITING",
+      "type": "controls",
+      "target": "SCREEN_1",
+      "layer": "Functional",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_39",
+      "source": "PHYS_KEY_IGNITING",
+      "type": "actuates",
+      "target": "BTN_IGNITION",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_40",
+      "source": "BTN_PREHEAT_START",
+      "type": "part_of",
+      "target": "GAS_CONTROL_ZONE",
+      "layer": "Semantic",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_41",
+      "source": "BTN_PREHEAT_START",
+      "type": "represented_by",
+      "target": "U_Btn_Cut_Preheat",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP",
+      "note": "xrmemory_button_map.json (proposed, 확정 전)"
+    },
+    {
+      "id": "relation_42",
+      "source": "U_Btn_Cut_Preheat",
+      "type": "part_of",
+      "target": "U_OPERATION_PANEL",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_43",
+      "source": "BTN_PREHEAT_START",
+      "type": "controls",
+      "target": "UNITY_SCENE",
+      "layer": "Functional",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_44",
+      "source": "PHYS_KEY_PRCTRL",
+      "type": "part_of",
+      "target": "PHYS_RIGHT_KEYPAD",
+      "layer": "Semantic",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_45",
+      "source": "PHYS_KEY_PRCTRL",
+      "type": "controls",
+      "target": "SCREEN_1",
+      "layer": "Functional",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_46",
+      "source": "PHYS_KEY_PRCTRL",
+      "type": "actuates",
+      "target": "BTN_PREHEAT_START",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_47",
+      "source": "BTN_PIERCE_START",
+      "type": "part_of",
+      "target": "OPERATION_CONTROL_ZONE",
+      "layer": "Semantic",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_48",
+      "source": "BTN_PIERCE_START",
+      "type": "represented_by",
+      "target": "U_Btn_Cut_Pierce",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP",
+      "note": "xrmemory_button_map.json (proposed, 확정 전)"
+    },
+    {
+      "id": "relation_49",
+      "source": "U_Btn_Cut_Pierce",
+      "type": "part_of",
+      "target": "U_OPERATION_PANEL",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_50",
+      "source": "BTN_PIERCE_START",
+      "type": "controls",
+      "target": "UNITY_SCENE",
+      "layer": "Functional",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_51",
+      "source": "PHYS_KEY_PREHEA",
+      "type": "part_of",
+      "target": "PHYS_RIGHT_KEYPAD",
+      "layer": "Semantic",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_52",
+      "source": "PHYS_KEY_PREHEA",
+      "type": "controls",
+      "target": "SCREEN_1",
+      "layer": "Functional",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_53",
+      "source": "PHYS_KEY_PREHEA",
+      "type": "actuates",
+      "target": "BTN_PIERCE_START",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_54",
+      "source": "BTN_AUTO_RUN",
+      "type": "part_of",
+      "target": "OPERATION_CONTROL_ZONE",
+      "layer": "Semantic",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_55",
+      "source": "BTN_AUTO_RUN",
+      "type": "represented_by",
+      "target": "U_Btn_Cut_Start",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP",
+      "note": "xrmemory_button_map.json (proposed, 확정 전)"
+    },
+    {
+      "id": "relation_56",
+      "source": "U_Btn_Cut_Start",
+      "type": "part_of",
+      "target": "U_OPERATION_PANEL",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_57",
+      "source": "BTN_AUTO_RUN",
+      "type": "controls",
+      "target": "UNITY_SCENE",
+      "layer": "Functional",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_58",
+      "source": "PHYS_KEY_CUTTING",
+      "type": "part_of",
+      "target": "PHYS_RIGHT_KEYPAD",
+      "layer": "Semantic",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_59",
+      "source": "PHYS_KEY_CUTTING",
+      "type": "controls",
+      "target": "SCREEN_1",
+      "layer": "Functional",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_60",
+      "source": "PHYS_KEY_CUTTING",
+      "type": "actuates",
+      "target": "BTN_AUTO_RUN",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_61",
+      "source": "BTN_CUTTING_OXYGEN_OFF",
+      "type": "part_of",
+      "target": "GAS_CONTROL_ZONE",
+      "layer": "Semantic",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_62",
+      "source": "BTN_CUTTING_OXYGEN_OFF",
+      "type": "represented_by",
+      "target": "U_Btn_Cut_Stop",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP",
+      "note": "xrmemory_button_map.json (proposed, 확정 전)"
+    },
+    {
+      "id": "relation_63",
+      "source": "U_Btn_Cut_Stop",
+      "type": "part_of",
+      "target": "U_OPERATION_PANEL",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_64",
+      "source": "BTN_CUTTING_OXYGEN_OFF",
+      "type": "controls",
+      "target": "UNITY_SCENE",
+      "layer": "Functional",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_65",
+      "source": "PHYS_KEY_CLOSE",
+      "type": "part_of",
+      "target": "PHYS_RIGHT_KEYPAD",
+      "layer": "Semantic",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_66",
+      "source": "PHYS_KEY_CLOSE",
+      "type": "controls",
+      "target": "SCREEN_1",
+      "layer": "Functional",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "relation_67",
+      "source": "PHYS_KEY_CLOSE",
+      "type": "actuates",
+      "target": "BTN_CUTTING_OXYGEN_OFF",
+      "layer": "Functional",
+      "status": "OBSERVED",
+      "note": "3회차에서 CLOSE 뒤 유니티 상태 패널이 '종료 E1', 절단산소 공급 꺼짐으로 바뀐 것으로 판정"
+    },
+    {
+      "id": "relation_68",
+      "source": "BTN_PREHEAT_GAS_OFF",
+      "type": "part_of",
+      "target": "GAS_CONTROL_ZONE",
+      "layer": "Semantic",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_69",
+      "source": "BTN_PREHEAT_GAS_OFF",
+      "type": "represented_by",
+      "target": "U_Btn_Gas_OFF",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP",
+      "note": "xrmemory_button_map.json (proposed, 확정 전)"
+    },
+    {
+      "id": "relation_70",
+      "source": "U_Btn_Gas_OFF",
+      "type": "part_of",
+      "target": "U_OPERATION_PANEL",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_71",
+      "source": "BTN_PREHEAT_GAS_OFF",
+      "type": "controls",
+      "target": "UNITY_SCENE",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_72",
+      "source": "BTN_STOP",
+      "type": "part_of",
+      "target": "OPERATION_CONTROL_ZONE",
+      "layer": "Semantic",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_73",
+      "source": "BTN_STOP",
+      "type": "represented_by",
+      "target": "U_Btn_Jog_Stop",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP",
+      "note": "xrmemory_button_map.json (proposed, 확정 전)"
+    },
+    {
+      "id": "relation_74",
+      "source": "U_Btn_Jog_Stop",
+      "type": "part_of",
+      "target": "U_OPERATION_PANEL",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_75",
+      "source": "BTN_STOP",
+      "type": "controls",
+      "target": "UNITY_SCENE",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_76",
+      "source": "BTN_SYSTEM_DEACTIVATE",
+      "type": "part_of",
+      "target": "SYSTEM_CONTROL_ZONE",
+      "layer": "Semantic",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_77",
+      "source": "BTN_SYSTEM_DEACTIVATE",
+      "type": "represented_by",
+      "target": "U_Btn_Power_OFF",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP",
+      "note": "xrmemory_button_map.json (proposed, 확정 전)"
+    },
+    {
+      "id": "relation_78",
+      "source": "U_Btn_Power_OFF",
+      "type": "part_of",
+      "target": "U_CONTROL_STATION",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_79",
+      "source": "BTN_SYSTEM_DEACTIVATE",
+      "type": "controls",
+      "target": "UNITY_SCENE",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_80",
+      "source": "BTN_ACK",
+      "type": "part_of",
+      "target": "ALARM_CONTROL_ZONE",
+      "layer": "Semantic",
+      "status": "FROM_BUTTON_MAP"
+    },
+    {
+      "id": "relation_81",
+      "source": "BTN_ACK",
+      "type": "represented_by",
+      "target": "U_Key_CAN",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP",
+      "note": "xrmemory_button_map.json (proposed, 확정 전)"
+    },
+    {
+      "id": "relation_82",
+      "source": "U_Key_CAN",
+      "type": "part_of",
+      "target": "U_CONTROL_STATION",
+      "layer": "Semantic"
+    },
+    {
+      "id": "relation_83",
+      "source": "BTN_ACK",
+      "type": "controls",
+      "target": "UNITY_SCENE",
+      "layer": "Functional",
+      "status": "FROM_BUTTON_MAP"
+    }
+  ],
+  "states": [
+    {
+      "object_id": "SCREEN_1",
+      "attribute": "display_text",
+      "value": "(초기 아이콘)",
+      "task_state": "S0",
+      "start_ms": 0,
+      "end_ms": 15800,
+      "source": "rgb.mp4 LCD 판독",
+      "frame": 0
+    },
+    {
+      "object_id": "SCREEN_1",
+      "attribute": "display_text",
+      "value": "F1",
+      "task_state": "S1",
+      "start_ms": 15800,
+      "end_ms": 24398,
+      "source": "rgb.mp4 LCD 판독",
+      "frame": 158
+    },
+    {
+      "object_id": "SCREEN_1",
+      "attribute": "display_text",
+      "value": "F2",
+      "task_state": "S2",
+      "start_ms": 24398,
+      "end_ms": 32998,
+      "source": "rgb.mp4 LCD 판독",
+      "frame": 244
+    },
+    {
+      "object_id": "SCREEN_1",
+      "attribute": "display_text",
+      "value": "IGNITING",
+      "task_state": "S2",
+      "start_ms": 32998,
+      "end_ms": 43797,
+      "source": "rgb.mp4 LCD 판독",
+      "frame": 330
+    },
+    {
+      "object_id": "SCREEN_1",
+      "attribute": "display_text",
+      "value": "PRCTRL",
+      "task_state": "S3",
+      "start_ms": 43797,
+      "end_ms": 67995,
+      "source": "rgb.mp4 LCD 판독",
+      "frame": 438
+    },
+    {
+      "object_id": "SCREEN_1",
+      "attribute": "display_text",
+      "value": "PREHEA",
+      "task_state": "S3",
+      "start_ms": 67995,
+      "end_ms": 77494,
+      "source": "rgb.mp4 LCD 판독",
+      "frame": 680
+    },
+    {
+      "object_id": "SCREEN_1",
+      "attribute": "display_text",
+      "value": "CUTTING",
+      "task_state": "S4",
+      "start_ms": 77494,
+      "end_ms": 121591,
+      "source": "rgb.mp4 LCD 판독",
+      "frame": 775
+    },
+    {
+      "object_id": "SCREEN_1",
+      "attribute": "display_text",
+      "value": "CLOSE",
+      "task_state": "S4",
+      "start_ms": 121591,
+      "end_ms": null,
+      "source": "rgb.mp4 LCD 판독",
+      "frame": 1216
+    },
+    {
+      "object_id": "UNITY_SCENE",
+      "attribute": "process_state",
+      "value": "S0",
+      "label": "작업 시작 전",
+      "source": "rgb.mp4 LED 벽 판독",
+      "evidence": "상태 패널 글자·표시 판독",
+      "confirmed_at_ms": 6001,
+      "start_basis": "녹화 시작",
+      "flags": {
+        "control_enabled": false,
+        "conditions_applied": true,
+        "fuel_gas_opened": false,
+        "flame_present": false,
+        "preheat_oxygen_opened": false,
+        "preheating_active": false,
+        "cutting_oxygen_opened": false,
+        "piercing_active": false,
+        "cutting_active": false,
+        "motion_running": false,
+        "process_idle": true
+      },
+      "flags_source": "유니티 상태 규칙 (패널 표시와 대조)",
+      "note": "패널에 '종료 E4', 작업 조건 적용이 켜진 채 시작 (이전 시행의 값으로 보임)",
+      "start_ms": 0,
+      "end_ms": 16200,
+      "frame": 0
+    },
+    {
+      "object_id": "UNITY_SCENE",
+      "attribute": "process_state",
+      "value": "S1",
+      "label": "제어 활성",
+      "source": "rgb.mp4 LED 벽 판독",
+      "evidence": "콘솔 화면·불꽃·경광등 변화",
+      "confirmed_at_ms": 18001,
+      "start_basis": "벽 화면 변화 프레임",
+      "flags": {
+        "control_enabled": true,
+        "conditions_applied": false,
+        "fuel_gas_opened": false,
+        "flame_present": false,
+        "preheat_oxygen_opened": false,
+        "preheating_active": false,
+        "cutting_oxygen_opened": false,
+        "piercing_active": false,
+        "cutting_active": false,
+        "motion_running": false,
+        "process_idle": true
+      },
+      "flags_source": "유니티 상태 규칙 (패널 표시와 대조)",
+      "start_ms": 16200,
+      "end_ms": 24398,
+      "frame": 162
+    },
+    {
+      "object_id": "UNITY_SCENE",
+      "attribute": "process_state",
+      "value": "S2",
+      "label": "작업 조건 적용 완료",
+      "source": "rgb.mp4 LED 벽 판독",
+      "evidence": "상태 패널 글자·표시 판독",
+      "confirmed_at_ms": 30000,
+      "start_basis": "LCD 전환 시각과 같다고 둠 (벽 화면에서는 confirmed_at_ms에 확인)",
+      "flags": {
+        "control_enabled": true,
+        "conditions_applied": true,
+        "fuel_gas_opened": false,
+        "flame_present": false,
+        "preheat_oxygen_opened": false,
+        "preheating_active": false,
+        "cutting_oxygen_opened": false,
+        "piercing_active": false,
+        "cutting_active": false,
+        "motion_running": false,
+        "process_idle": true
+      },
+      "flags_source": "유니티 상태 규칙 (패널 표시와 대조)",
+      "start_ms": 24398,
+      "end_ms": 33298,
+      "frame": 244
+    },
+    {
+      "object_id": "UNITY_SCENE",
+      "attribute": "process_state",
+      "value": "S3",
+      "label": "점화",
+      "source": "rgb.mp4 LED 벽 판독",
+      "evidence": "상태 패널 글자·표시 판독",
+      "confirmed_at_ms": 35999,
+      "start_basis": "벽 화면 변화 프레임",
+      "flags": {
+        "control_enabled": true,
+        "conditions_applied": true,
+        "fuel_gas_opened": true,
+        "flame_present": true,
+        "preheat_oxygen_opened": false,
+        "preheating_active": false,
+        "cutting_oxygen_opened": false,
+        "piercing_active": false,
+        "cutting_active": false,
+        "motion_running": false,
+        "process_idle": true
+      },
+      "flags_source": "유니티 상태 규칙 (패널 표시와 대조)",
+      "start_ms": 33298,
+      "end_ms": 43797,
+      "frame": 333
+    },
+    {
+      "object_id": "UNITY_SCENE",
+      "attribute": "process_state",
+      "value": "S4",
+      "label": "예열 진행",
+      "source": "rgb.mp4 LED 벽 판독",
+      "evidence": "상태 패널 글자·표시 판독",
+      "confirmed_at_ms": 59997,
+      "start_basis": "LCD 전환 시각과 같다고 둠 (벽 화면에서는 confirmed_at_ms에 확인)",
+      "flags": {
+        "control_enabled": true,
+        "conditions_applied": true,
+        "fuel_gas_opened": true,
+        "flame_present": true,
+        "preheat_oxygen_opened": true,
+        "preheating_active": true,
+        "cutting_oxygen_opened": false,
+        "piercing_active": false,
+        "cutting_active": false,
+        "motion_running": false,
+        "process_idle": false
+      },
+      "flags_source": "유니티 상태 규칙 (패널 표시와 대조)",
+      "start_ms": 43797,
+      "end_ms": 67995,
+      "frame": 438
+    },
+    {
+      "object_id": "UNITY_SCENE",
+      "attribute": "process_state",
+      "value": "S5",
+      "label": "천공 진행",
+      "source": "rgb.mp4 LED 벽 판독",
+      "evidence": "상태 패널 글자·표시 판독",
+      "confirmed_at_ms": 71496,
+      "start_basis": "LCD 전환 시각과 같다고 둠 (벽 화면에서는 confirmed_at_ms에 확인)",
+      "flags": {
+        "control_enabled": true,
+        "conditions_applied": true,
+        "fuel_gas_opened": true,
+        "flame_present": true,
+        "preheat_oxygen_opened": true,
+        "preheating_active": false,
+        "cutting_oxygen_opened": true,
+        "piercing_active": true,
+        "cutting_active": false,
+        "motion_running": false,
+        "process_idle": false
+      },
+      "flags_source": "유니티 상태 규칙 (패널 표시와 대조)",
+      "start_ms": 67995,
+      "end_ms": 77494,
+      "frame": 680
+    },
+    {
+      "object_id": "UNITY_SCENE",
+      "attribute": "process_state",
+      "value": "S6",
+      "label": "자동절단 진행",
+      "source": "rgb.mp4 LED 벽 판독",
+      "evidence": "상태 패널 글자·표시 판독",
+      "confirmed_at_ms": 82995,
+      "start_basis": "LCD 전환 시각과 같다고 둠 (벽 화면에서는 confirmed_at_ms에 확인)",
+      "flags": {
+        "control_enabled": true,
+        "conditions_applied": true,
+        "fuel_gas_opened": true,
+        "flame_present": true,
+        "preheat_oxygen_opened": true,
+        "preheating_active": false,
+        "cutting_oxygen_opened": true,
+        "piercing_active": false,
+        "cutting_active": true,
+        "motion_running": true,
+        "process_idle": false
+      },
+      "flags_source": "유니티 상태 규칙 (패널 표시와 대조)",
+      "start_ms": 77494,
+      "end_ms": 121591,
+      "frame": 775
+    },
+    {
+      "object_id": "UNITY_SCENE",
+      "attribute": "process_state",
+      "value": "E1",
+      "label": "종료 E1 (절단산소 차단)",
+      "source": "rgb.mp4 LED 벽 판독",
+      "evidence": "상태 패널 글자·표시 판독",
+      "confirmed_at_ms": 125992,
+      "start_basis": "LCD 전환 시각과 같다고 둠 (벽 화면에서는 confirmed_at_ms에 확인)",
+      "flags": {
+        "control_enabled": true,
+        "conditions_applied": true,
+        "fuel_gas_opened": true,
+        "flame_present": true,
+        "preheat_oxygen_opened": true,
+        "preheating_active": false,
+        "cutting_oxygen_opened": false,
+        "piercing_active": false,
+        "cutting_active": false,
+        "motion_running": false,
+        "process_idle": true
+      },
+      "flags_source": "유니티 상태 규칙 (패널 표시와 대조)",
+      "start_ms": 121591,
+      "end_ms": null,
+      "frame": 1216
+    },
+    {
+      "object_id": "U_SCREEN",
+      "attribute": "power",
+      "value": true,
+      "start_ms": 16200,
+      "end_ms": null,
+      "source": "콘솔 화면 밝기",
+      "frame": 162
+    },
+    {
+      "object_id": "U_TORCH_1",
+      "attribute": "flame",
+      "value": true,
+      "start_ms": 33298,
+      "end_ms": null,
+      "source": "토치 끝 밝기",
+      "frame": 333
+    },
+    {
+      "object_id": "U_SIGNAL_TOWER",
+      "attribute": "yellow",
+      "value": true,
+      "start_ms": 33298,
+      "end_ms": null,
+      "source": "경광등 색",
+      "frame": 333
+    },
+    {
+      "object_id": "UNITY_SCENE",
+      "attribute": "preheat_ready",
+      "value": true,
+      "start_ms": 63997,
+      "end_ms": null,
+      "source": "콘솔 화면·상태 패널 판독",
+      "frame": 640
+    },
+    {
+      "object_id": "UNITY_SCENE",
+      "attribute": "pierce_complete",
+      "value": true,
+      "start_ms": 72996,
+      "end_ms": null,
+      "source": "콘솔 화면·상태 패널 판독",
+      "frame": 730
+    },
+    {
+      "object_id": "U_SIGNAL_TOWER",
+      "attribute": "green",
+      "value": true,
+      "start_ms": 77494,
+      "end_ms": 117893,
+      "source": "경광등 색",
+      "frame": 775
+    },
+    {
+      "object_id": "UNITY_SCENE",
+      "attribute": "cutting_complete",
+      "value": true,
+      "start_ms": 117893,
+      "end_ms": null,
+      "source": "콘솔 화면·상태 패널 판독",
+      "frame": 1179
+    }
+  ],
+  "events": [
+    {
+      "id": "event_001",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "SCREEN_1",
+      "time_ms": 10100,
+      "end_ms": 10801,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_002",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "SCREEN_1",
+      "time_ms": 11500,
+      "end_ms": 14600,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_003",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "SCREEN_1",
+      "time_ms": 14900,
+      "end_ms": 16400,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_004",
+      "type": "button_press",
+      "actor_id": "HUMAN_1",
+      "target_id": "BTN_SYSTEM_ACTIVATE",
+      "physical_key_id": "PHYS_KEY_F1",
+      "hand": "right",
+      "time_ms": 15700,
+      "time_precision_ms": 100,
+      "frame": 157,
+      "target_status": "KEY_OBSERVED+BUTTON_MAP",
+      "effects": {
+        "physical": {
+          "object_id": "SCREEN_1",
+          "value": "F1",
+          "time_ms": 15800
+        },
+        "unity": {
+          "object_id": "UNITY_SCENE",
+          "value": "S1",
+          "status": "OBSERVED",
+          "time_ms": 16200
+        }
+      },
+      "source": "rgb.mp4 + handtracking.csv"
+    },
+    {
+      "id": "event_005",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "SCREEN_1",
+      "time_ms": 23198,
+      "end_ms": 23898,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_006",
+      "type": "button_press",
+      "actor_id": "HUMAN_1",
+      "target_id": "BTN_LOAD_ALIGN",
+      "physical_key_id": "PHYS_KEY_F2",
+      "hand": "right",
+      "time_ms": 24298,
+      "time_precision_ms": 100,
+      "frame": 243,
+      "target_status": "KEY_OBSERVED+BUTTON_MAP",
+      "effects": {
+        "physical": {
+          "object_id": "SCREEN_1",
+          "value": "F2",
+          "time_ms": 24398
+        },
+        "unity": {
+          "object_id": "UNITY_SCENE",
+          "value": "S2",
+          "status": "OBSERVED",
+          "time_ms": 24398
+        }
+      },
+      "source": "rgb.mp4 + handtracking.csv"
+    },
+    {
+      "id": "event_007",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "SCREEN_1",
+      "time_ms": 24698,
+      "end_ms": 25598,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_008",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "PHYS_RIGHT_KEYPAD",
+      "time_ms": 30900,
+      "end_ms": 32898,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_009",
+      "type": "button_press",
+      "actor_id": "HUMAN_1",
+      "target_id": "BTN_IGNITION",
+      "physical_key_id": "PHYS_KEY_IGNITING",
+      "hand": "right",
+      "time_ms": 32898,
+      "time_precision_ms": 100,
+      "frame": 329,
+      "target_status": "KEY_OBSERVED+BUTTON_MAP",
+      "effects": {
+        "physical": {
+          "object_id": "SCREEN_1",
+          "value": "IGNITING",
+          "time_ms": 32998
+        },
+        "unity": {
+          "object_id": "UNITY_SCENE",
+          "value": "S3",
+          "status": "OBSERVED",
+          "time_ms": 33298
+        }
+      },
+      "source": "rgb.mp4 + handtracking.csv"
+    },
+    {
+      "id": "event_010",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "PHYS_RIGHT_KEYPAD",
+      "time_ms": 33398,
+      "end_ms": 34398,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_011",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "PHYS_RIGHT_KEYPAD",
+      "time_ms": 41299,
+      "end_ms": 43297,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_012",
+      "type": "button_press",
+      "actor_id": "HUMAN_1",
+      "target_id": "BTN_PREHEAT_START",
+      "physical_key_id": "PHYS_KEY_PRCTRL",
+      "hand": "right",
+      "time_ms": 43697,
+      "time_precision_ms": 100,
+      "frame": 437,
+      "target_status": "KEY_OBSERVED+BUTTON_MAP",
+      "effects": {
+        "physical": {
+          "object_id": "SCREEN_1",
+          "value": "PRCTRL",
+          "time_ms": 43797
+        },
+        "unity": {
+          "object_id": "UNITY_SCENE",
+          "value": "S4",
+          "status": "OBSERVED",
+          "time_ms": 43797
+        }
+      },
+      "source": "rgb.mp4 + handtracking.csv"
+    },
+    {
+      "id": "event_013",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "U_TORCH_1",
+      "time_ms": 51198,
+      "end_ms": 51698,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_014",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "U_TORCH_1",
+      "time_ms": 54598,
+      "end_ms": 55298,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_015",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "U_TORCH_1",
+      "time_ms": 62697,
+      "end_ms": 64397,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_016",
+      "type": "unity_auto_transition",
+      "actor_id": null,
+      "target_id": "UNITY_SCENE",
+      "time_ms": 63997,
+      "time_precision_ms": 300,
+      "frame": 640,
+      "transition": "preheat_ready",
+      "description": "예열 완료",
+      "source": "rgb.mp4 LED 벽 판독"
+    },
+    {
+      "id": "event_017",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "PHYS_RIGHT_KEYPAD",
+      "time_ms": 65597,
+      "end_ms": 67595,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_018",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "SCREEN_1",
+      "time_ms": 67695,
+      "end_ms": 68195,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_019",
+      "type": "button_press",
+      "actor_id": "HUMAN_1",
+      "target_id": "BTN_PIERCE_START",
+      "physical_key_id": "PHYS_KEY_PREHEA",
+      "hand": "right",
+      "time_ms": 67895,
+      "time_precision_ms": 100,
+      "frame": 679,
+      "target_status": "KEY_OBSERVED+BUTTON_MAP",
+      "effects": {
+        "physical": {
+          "object_id": "SCREEN_1",
+          "value": "PREHEA",
+          "time_ms": 67995
+        },
+        "unity": {
+          "object_id": "UNITY_SCENE",
+          "value": "S5",
+          "status": "OBSERVED",
+          "time_ms": 67995
+        }
+      },
+      "source": "rgb.mp4 + handtracking.csv"
+    },
+    {
+      "id": "event_020",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "U_TORCH_1",
+      "time_ms": 70696,
+      "end_ms": 71196,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_021",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "U_TORCH_1",
+      "time_ms": 72596,
+      "end_ms": 73296,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_022",
+      "type": "unity_auto_transition",
+      "actor_id": null,
+      "target_id": "UNITY_SCENE",
+      "time_ms": 72996,
+      "time_precision_ms": 200,
+      "frame": 730,
+      "transition": "pierce_complete",
+      "description": "천공 완료",
+      "source": "rgb.mp4 LED 벽 판독"
+    },
+    {
+      "id": "event_023",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "PHYS_RIGHT_KEYPAD",
+      "time_ms": 75394,
+      "end_ms": 76694,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_024",
+      "type": "button_press",
+      "actor_id": "HUMAN_1",
+      "target_id": "BTN_AUTO_RUN",
+      "physical_key_id": "PHYS_KEY_CUTTING",
+      "hand": "right",
+      "time_ms": 77394,
+      "time_precision_ms": 100,
+      "frame": 774,
+      "target_status": "KEY_OBSERVED+BUTTON_MAP",
+      "effects": {
+        "physical": {
+          "object_id": "SCREEN_1",
+          "value": "CUTTING",
+          "time_ms": 77494
+        },
+        "unity": {
+          "object_id": "UNITY_SCENE",
+          "value": "S6",
+          "status": "OBSERVED",
+          "time_ms": 77494
+        }
+      },
+      "source": "rgb.mp4 + handtracking.csv"
+    },
+    {
+      "id": "event_025",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "U_TORCH_1",
+      "time_ms": 81096,
+      "end_ms": 81696,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_026",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "U_TORCH_1",
+      "time_ms": 85295,
+      "end_ms": 86695,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_027",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "U_TORCH_1",
+      "time_ms": 87095,
+      "end_ms": 87695,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_028",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "U_TORCH_1",
+      "time_ms": 88095,
+      "end_ms": 89795,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_029",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "U_TORCH_1",
+      "time_ms": 90195,
+      "end_ms": 91295,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_030",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "U_TORCH_1",
+      "time_ms": 94795,
+      "end_ms": 96094,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_031",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "U_TORCH_1",
+      "time_ms": 96594,
+      "end_ms": 118893,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_032",
+      "type": "unity_auto_transition",
+      "actor_id": null,
+      "target_id": "UNITY_SCENE",
+      "time_ms": 117893,
+      "time_precision_ms": 300,
+      "frame": 1179,
+      "transition": "cutting_complete",
+      "description": "절단 완료 (진행률 100%)",
+      "source": "rgb.mp4 LED 벽 판독"
+    },
+    {
+      "id": "event_033",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "PHYS_RIGHT_KEYPAD",
+      "time_ms": 119891,
+      "end_ms": 120991,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_034",
+      "type": "button_press",
+      "actor_id": "HUMAN_1",
+      "target_id": "BTN_CUTTING_OXYGEN_OFF",
+      "physical_key_id": "PHYS_KEY_CLOSE",
+      "hand": "right",
+      "time_ms": 121491,
+      "time_precision_ms": 100,
+      "frame": 1215,
+      "target_status": "KEY_OBSERVED+BUTTON_MAP",
+      "effects": {
+        "physical": {
+          "object_id": "SCREEN_1",
+          "value": "CLOSE",
+          "time_ms": 121591
+        },
+        "unity": {
+          "object_id": "UNITY_SCENE",
+          "value": "E1",
+          "status": "OBSERVED",
+          "time_ms": 121591
+        }
+      },
+      "source": "rgb.mp4 + handtracking.csv"
+    },
+    {
+      "id": "event_035",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "U_TORCH_1",
+      "time_ms": 125992,
+      "end_ms": 126492,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_036",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "U_GUIDE",
+      "time_ms": 128392,
+      "end_ms": 129592,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    },
+    {
+      "id": "event_037",
+      "type": "gaze_fixation",
+      "actor_id": "HUMAN_1",
+      "target_id": "U_GUIDE",
+      "time_ms": 129892,
+      "end_ms": 131592,
+      "source": "eyegaze.csv + 카메라 보정 + 제어판/벽 추적"
+    }
+  ],
+  "observations": [],
+  "interpretation": null,
+  "interpretations": [],
+  "metadata": {
+    "schema_version": "0.1.0",
+    "is_example": false,
+    "time_unit": "ms",
+    "time_origin": "trial_start (rgb 0번 프레임)",
+    "recorded_at_kst": "2026-12-03 14:41:10",
+    "trial_end_ms": 136189,
+    "audio_offset_ms": -9.0,
+    "coordinate_system": {
+      "frame_id": "UNITY_WORLD",
+      "unit": "m",
+      "note": "실물 제어판의 실측 좌표는 없음"
+    },
+    "created_by": "Claude가 영상·음성·센서로 사후 추출. 사람의 검수 전.",
+    "schema_extensions": [
+      "objects[].realm: physical / logical / unity",
+      "relations: actuates(실물 키→논리 버튼), represented_by(논리 버튼→유니티 버튼), digital_counterpart_of, acts_on",
+      "states: UNITY_SCENE.process_state는 유니티 번호(S0~S6, E1), task_state는 레포 번호(S0~S4)",
+      "events[].effects: 실물·유니티 반응을 따로 기록",
+      "events: gaze_fixation, unity_auto_transition, system_interruption"
+    ],
+    "limits": [
+      "유니티 실행 로그(12-03)가 없어 유니티 상태는 벽 화면 판독. 내부 플래그는 상태 규칙으로 채움",
+      "버튼 대응표는 확정 전 제안본",
+      "시선은 객체 윤곽과의 교차로 계산, 정확도 검증 안 함",
+      "소음 구간 발언은 대본 일치도로만 판정",
+      "3회차는 구술 없음"
+    ]
+  },
+  "decision_graph": {
+    "actor_id": "HUMAN_1",
+    "nodes": [
+      {
+        "id": "DP1",
+        "label": "시스템 활성화",
+        "type": "DecisionPoint",
+        "required_state": "S0",
+        "target_state": "S1",
+        "latest_event_id": "decision_record_005",
+        "observed_window": {
+          "start_ms": 0,
+          "end_ms": 15800,
+          "gaze_usable_ratio": 0.918,
+          "gaze_share": {
+            "SCREEN_1": 0.345,
+            "PHYS_RIGHT_KEYPAD": 0.069,
+            "U_CONTROL_STATION": 0.062,
+            "PHYS_FKEY_ROW": 0.014,
+            "U_WORKPIECE": 0.014,
+            "U_GANTRY": 0.014,
+            "U_OPERATION_PANEL": 0.014,
+            "U_GUIDE": 0.014,
+            "U_SCREEN": 0.007
+          }
+        }
+      },
+      {
+        "id": "DP2",
+        "label": "조건 로드",
+        "type": "DecisionPoint",
+        "required_state": "S1",
+        "target_state": "S2",
+        "latest_event_id": "decision_record_010",
+        "observed_window": {
+          "start_ms": 15800,
+          "end_ms": 24398,
+          "gaze_usable_ratio": 0.965,
+          "gaze_share": {
+            "SCREEN_1": 0.157,
+            "U_GANTRY": 0.048,
+            "U_CONTROL_STATION": 0.036,
+            "U_WORKPIECE": 0.024,
+            "U_OPERATION_PANEL": 0.024,
+            "PHYS_FKEY_ROW": 0.012
+          }
+        }
+      },
+      {
+        "id": "DP3",
+        "label": "예열 개시",
+        "type": "DecisionPoint",
+        "required_state": "S2",
+        "target_state": "S3",
+        "latest_event_id": "decision_record_022",
+        "observed_window": {
+          "start_ms": 24398,
+          "end_ms": 43797,
+          "gaze_usable_ratio": 0.912,
+          "gaze_share": {
+            "PHYS_RIGHT_KEYPAD": 0.282,
+            "SCREEN_1": 0.102,
+            "U_TORCH_1": 0.04,
+            "U_CONTROL_STATION": 0.023,
+            "U_WORKPIECE": 0.017,
+            "U_SCREEN": 0.011,
+            "U_GANTRY": 0.011,
+            "U_GUIDE": 0.011
+          }
+        }
+      },
+      {
+        "id": "DP4",
+        "label": "절단 개시",
+        "type": "DecisionPoint",
+        "required_state": "S3",
+        "target_state": "S4",
+        "latest_event_id": "decision_record_040",
+        "observed_window": {
+          "start_ms": 43797,
+          "end_ms": 77494,
+          "gaze_usable_ratio": 0.893,
+          "gaze_share": {
+            "U_TORCH_1": 0.219,
+            "PHYS_RIGHT_KEYPAD": 0.153,
+            "SCREEN_1": 0.06,
+            "U_WORKPIECE": 0.033,
+            "PHYS_FKEY_ROW": 0.003
+          }
+        }
+      },
+      {
+        "id": "DP5",
+        "label": "절단 중 이상 감지 및 대응 판단",
+        "type": "DecisionPoint",
+        "required_state": "S4",
+        "target_state": "S4",
+        "latest_event_id": "decision_record_058",
+        "observed_window": {
+          "start_ms": 77494,
+          "end_ms": 136189,
+          "gaze_usable_ratio": 0.857,
+          "gaze_share": {
+            "U_TORCH_1": 0.565,
+            "U_GUIDE": 0.07,
+            "PHYS_RIGHT_KEYPAD": 0.026,
+            "U_WORKPIECE": 0.024,
+            "SCREEN_1": 0.02,
+            "U_CONTROL_STATION": 0.016,
+            "U_SCREEN": 0.004,
+            "U_GANTRY": 0.004,
+            "PHYS_FKEY_ROW": 0.002
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "next_1",
+        "type": "NEXT",
+        "source": "DP1",
+        "target": "DP2"
+      },
+      {
+        "id": "next_2",
+        "type": "NEXT",
+        "source": "DP2",
+        "target": "DP3"
+      },
+      {
+        "id": "next_3",
+        "type": "NEXT",
+        "source": "DP3",
+        "target": "DP4"
+      },
+      {
+        "id": "next_4",
+        "type": "NEXT",
+        "source": "DP4",
+        "target": "DP5"
+      },
+      {
+        "id": "update_dp1_dp1",
+        "type": "UPDATE",
+        "source": "DP1",
+        "target": "DP1",
+        "records": [
+          {
+            "id": "decision_record_001",
+            "time_ms": 10100,
+            "previous_event_id": null,
+            "task_state": "S0",
+            "unity_state": "S0",
+            "observation": {
+              "evidence_refs": [
+                "/events/0"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_002",
+            "time_ms": 11500,
+            "previous_event_id": "decision_record_001",
+            "task_state": "S0",
+            "unity_state": "S0",
+            "observation": {
+              "evidence_refs": [
+                "/events/1"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_003",
+            "time_ms": 14900,
+            "previous_event_id": "decision_record_002",
+            "task_state": "S0",
+            "unity_state": "S0",
+            "observation": {
+              "evidence_refs": [
+                "/events/2"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_004",
+            "time_ms": 15700,
+            "previous_event_id": "decision_record_003",
+            "task_state": "S0",
+            "unity_state": "S0",
+            "observation": {
+              "evidence_refs": [
+                "/events/3"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_005",
+            "time_ms": 15800,
+            "previous_event_id": "decision_record_004",
+            "task_state": "S1",
+            "unity_state": "S0",
+            "observation": {
+              "evidence_refs": [
+                "/states/1"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "Normal Execution",
+              "status": "RULE_MATCHED",
+              "primary_rule": "R1",
+              "matched_rules": [
+                "R1"
+              ],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              },
+              "rule_checks": {
+                "R1": {
+                  "button": "BTN_SYSTEM_ACTIVATE",
+                  "correct_button": true,
+                  "physical_transition": true,
+                  "unity_transition": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "update_dp1_dp2",
+        "type": "UPDATE",
+        "source": "DP1",
+        "target": "DP2",
+        "records": [
+          {
+            "id": "decision_record_006",
+            "time_ms": 16200,
+            "previous_event_id": "decision_record_005",
+            "task_state": "S1",
+            "unity_state": "S1",
+            "observation": {
+              "evidence_refs": [
+                "/states/9"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "update_dp2_dp2",
+        "type": "UPDATE",
+        "source": "DP2",
+        "target": "DP2",
+        "records": [
+          {
+            "id": "decision_record_007",
+            "time_ms": 16200,
+            "previous_event_id": "decision_record_006",
+            "task_state": "S1",
+            "unity_state": "S1",
+            "observation": {
+              "evidence_refs": [
+                "/states/16"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_008",
+            "time_ms": 23198,
+            "previous_event_id": "decision_record_007",
+            "task_state": "S1",
+            "unity_state": "S1",
+            "observation": {
+              "evidence_refs": [
+                "/events/4"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_009",
+            "time_ms": 24298,
+            "previous_event_id": "decision_record_008",
+            "task_state": "S1",
+            "unity_state": "S1",
+            "observation": {
+              "evidence_refs": [
+                "/events/5"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_010",
+            "time_ms": 24398,
+            "previous_event_id": "decision_record_009",
+            "task_state": "S2",
+            "unity_state": "S2",
+            "observation": {
+              "evidence_refs": [
+                "/states/2"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "Normal Execution",
+              "status": "RULE_MATCHED",
+              "primary_rule": "R1",
+              "matched_rules": [
+                "R1"
+              ],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              },
+              "rule_checks": {
+                "R1": {
+                  "button": "BTN_LOAD_ALIGN",
+                  "correct_button": true,
+                  "physical_transition": true,
+                  "unity_transition": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "update_dp2_dp3",
+        "type": "UPDATE",
+        "source": "DP2",
+        "target": "DP3",
+        "records": [
+          {
+            "id": "decision_record_011",
+            "time_ms": 24398,
+            "previous_event_id": "decision_record_010",
+            "task_state": "S2",
+            "unity_state": "S2",
+            "observation": {
+              "evidence_refs": [
+                "/states/10"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "update_dp3_dp3",
+        "type": "UPDATE",
+        "source": "DP3",
+        "target": "DP3",
+        "records": [
+          {
+            "id": "decision_record_012",
+            "time_ms": 24698,
+            "previous_event_id": "decision_record_011",
+            "task_state": "S2",
+            "unity_state": "S2",
+            "observation": {
+              "evidence_refs": [
+                "/events/6"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_013",
+            "time_ms": 30900,
+            "previous_event_id": "decision_record_012",
+            "task_state": "S2",
+            "unity_state": "S2",
+            "observation": {
+              "evidence_refs": [
+                "/events/7"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_014",
+            "time_ms": 32898,
+            "previous_event_id": "decision_record_013",
+            "task_state": "S2",
+            "unity_state": "S2",
+            "observation": {
+              "evidence_refs": [
+                "/events/8"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_015",
+            "time_ms": 32998,
+            "previous_event_id": "decision_record_014",
+            "task_state": "S2",
+            "unity_state": "S2",
+            "observation": {
+              "evidence_refs": [
+                "/states/3"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "Normal Execution",
+              "status": "RULE_MATCHED",
+              "primary_rule": "R1",
+              "matched_rules": [
+                "R1"
+              ],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              },
+              "rule_checks": {
+                "R1": {
+                  "button": "BTN_IGNITION",
+                  "correct_button": true,
+                  "physical_transition": true,
+                  "unity_transition": true
+                }
+              }
+            }
+          },
+          {
+            "id": "decision_record_016",
+            "time_ms": 33298,
+            "previous_event_id": "decision_record_015",
+            "task_state": "S2",
+            "unity_state": "S3",
+            "observation": {
+              "evidence_refs": [
+                "/states/11"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_017",
+            "time_ms": 33298,
+            "previous_event_id": "decision_record_016",
+            "task_state": "S2",
+            "unity_state": "S3",
+            "observation": {
+              "evidence_refs": [
+                "/states/17"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_018",
+            "time_ms": 33298,
+            "previous_event_id": "decision_record_017",
+            "task_state": "S2",
+            "unity_state": "S3",
+            "observation": {
+              "evidence_refs": [
+                "/states/18"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_019",
+            "time_ms": 33398,
+            "previous_event_id": "decision_record_018",
+            "task_state": "S2",
+            "unity_state": "S3",
+            "observation": {
+              "evidence_refs": [
+                "/events/9"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_020",
+            "time_ms": 41299,
+            "previous_event_id": "decision_record_019",
+            "task_state": "S2",
+            "unity_state": "S3",
+            "observation": {
+              "evidence_refs": [
+                "/events/10"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_021",
+            "time_ms": 43697,
+            "previous_event_id": "decision_record_020",
+            "task_state": "S2",
+            "unity_state": "S3",
+            "observation": {
+              "evidence_refs": [
+                "/events/11"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_022",
+            "time_ms": 43797,
+            "previous_event_id": "decision_record_021",
+            "task_state": "S3",
+            "unity_state": "S4",
+            "observation": {
+              "evidence_refs": [
+                "/states/4"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "Normal Execution",
+              "status": "RULE_MATCHED",
+              "primary_rule": "R1",
+              "matched_rules": [
+                "R1"
+              ],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              },
+              "rule_checks": {
+                "R1": {
+                  "button": "BTN_PREHEAT_START",
+                  "correct_button": true,
+                  "physical_transition": true,
+                  "unity_transition": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "update_dp3_dp4",
+        "type": "UPDATE",
+        "source": "DP3",
+        "target": "DP4",
+        "records": [
+          {
+            "id": "decision_record_023",
+            "time_ms": 43797,
+            "previous_event_id": "decision_record_022",
+            "task_state": "S3",
+            "unity_state": "S4",
+            "observation": {
+              "evidence_refs": [
+                "/states/12"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "update_dp4_dp4",
+        "type": "UPDATE",
+        "source": "DP4",
+        "target": "DP4",
+        "records": [
+          {
+            "id": "decision_record_024",
+            "time_ms": 51198,
+            "previous_event_id": "decision_record_023",
+            "task_state": "S3",
+            "unity_state": "S4",
+            "observation": {
+              "evidence_refs": [
+                "/events/12"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_025",
+            "time_ms": 54598,
+            "previous_event_id": "decision_record_024",
+            "task_state": "S3",
+            "unity_state": "S4",
+            "observation": {
+              "evidence_refs": [
+                "/events/13"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_026",
+            "time_ms": 62697,
+            "previous_event_id": "decision_record_025",
+            "task_state": "S3",
+            "unity_state": "S4",
+            "observation": {
+              "evidence_refs": [
+                "/events/14"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_027",
+            "time_ms": 63997,
+            "previous_event_id": "decision_record_026",
+            "task_state": "S3",
+            "unity_state": "S4",
+            "observation": {
+              "evidence_refs": [
+                "/events/15"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_028",
+            "time_ms": 63997,
+            "previous_event_id": "decision_record_027",
+            "task_state": "S3",
+            "unity_state": "S4",
+            "observation": {
+              "evidence_refs": [
+                "/states/19"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_029",
+            "time_ms": 65597,
+            "previous_event_id": "decision_record_028",
+            "task_state": "S3",
+            "unity_state": "S4",
+            "observation": {
+              "evidence_refs": [
+                "/events/16"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_030",
+            "time_ms": 67695,
+            "previous_event_id": "decision_record_029",
+            "task_state": "S3",
+            "unity_state": "S4",
+            "observation": {
+              "evidence_refs": [
+                "/events/17"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_031",
+            "time_ms": 67895,
+            "previous_event_id": "decision_record_030",
+            "task_state": "S3",
+            "unity_state": "S4",
+            "observation": {
+              "evidence_refs": [
+                "/events/18"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_032",
+            "time_ms": 67995,
+            "previous_event_id": "decision_record_031",
+            "task_state": "S3",
+            "unity_state": "S5",
+            "observation": {
+              "evidence_refs": [
+                "/states/5"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "Normal Execution",
+              "status": "RULE_MATCHED",
+              "primary_rule": "R1",
+              "matched_rules": [
+                "R1"
+              ],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              },
+              "rule_checks": {
+                "R1": {
+                  "button": "BTN_PIERCE_START",
+                  "correct_button": true,
+                  "physical_transition": true,
+                  "unity_transition": true
+                }
+              }
+            }
+          },
+          {
+            "id": "decision_record_033",
+            "time_ms": 67995,
+            "previous_event_id": "decision_record_032",
+            "task_state": "S3",
+            "unity_state": "S5",
+            "observation": {
+              "evidence_refs": [
+                "/states/13"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_034",
+            "time_ms": 70696,
+            "previous_event_id": "decision_record_033",
+            "task_state": "S3",
+            "unity_state": "S5",
+            "observation": {
+              "evidence_refs": [
+                "/events/19"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_035",
+            "time_ms": 72596,
+            "previous_event_id": "decision_record_034",
+            "task_state": "S3",
+            "unity_state": "S5",
+            "observation": {
+              "evidence_refs": [
+                "/events/20"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_036",
+            "time_ms": 72996,
+            "previous_event_id": "decision_record_035",
+            "task_state": "S3",
+            "unity_state": "S5",
+            "observation": {
+              "evidence_refs": [
+                "/events/21"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_037",
+            "time_ms": 72996,
+            "previous_event_id": "decision_record_036",
+            "task_state": "S3",
+            "unity_state": "S5",
+            "observation": {
+              "evidence_refs": [
+                "/states/20"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_038",
+            "time_ms": 75394,
+            "previous_event_id": "decision_record_037",
+            "task_state": "S3",
+            "unity_state": "S5",
+            "observation": {
+              "evidence_refs": [
+                "/events/22"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_039",
+            "time_ms": 77394,
+            "previous_event_id": "decision_record_038",
+            "task_state": "S3",
+            "unity_state": "S5",
+            "observation": {
+              "evidence_refs": [
+                "/events/23"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_040",
+            "time_ms": 77494,
+            "previous_event_id": "decision_record_039",
+            "task_state": "S4",
+            "unity_state": "S6",
+            "observation": {
+              "evidence_refs": [
+                "/states/6"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "Normal Execution",
+              "status": "RULE_MATCHED",
+              "primary_rule": "R1",
+              "matched_rules": [
+                "R1"
+              ],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              },
+              "rule_checks": {
+                "R1": {
+                  "button": "BTN_AUTO_RUN",
+                  "correct_button": true,
+                  "physical_transition": true,
+                  "unity_transition": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "update_dp4_dp5",
+        "type": "UPDATE",
+        "source": "DP4",
+        "target": "DP5",
+        "records": [
+          {
+            "id": "decision_record_041",
+            "time_ms": 77494,
+            "previous_event_id": "decision_record_040",
+            "task_state": "S4",
+            "unity_state": "S6",
+            "observation": {
+              "evidence_refs": [
+                "/states/14"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "update_dp5_dp5",
+        "type": "UPDATE",
+        "source": "DP5",
+        "target": "DP5",
+        "records": [
+          {
+            "id": "decision_record_042",
+            "time_ms": 77494,
+            "previous_event_id": "decision_record_041",
+            "task_state": "S4",
+            "unity_state": "S6",
+            "observation": {
+              "evidence_refs": [
+                "/states/21"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_043",
+            "time_ms": 81096,
+            "previous_event_id": "decision_record_042",
+            "task_state": "S4",
+            "unity_state": "S6",
+            "observation": {
+              "evidence_refs": [
+                "/events/24"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_044",
+            "time_ms": 85295,
+            "previous_event_id": "decision_record_043",
+            "task_state": "S4",
+            "unity_state": "S6",
+            "observation": {
+              "evidence_refs": [
+                "/events/25"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_045",
+            "time_ms": 87095,
+            "previous_event_id": "decision_record_044",
+            "task_state": "S4",
+            "unity_state": "S6",
+            "observation": {
+              "evidence_refs": [
+                "/events/26"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_046",
+            "time_ms": 88095,
+            "previous_event_id": "decision_record_045",
+            "task_state": "S4",
+            "unity_state": "S6",
+            "observation": {
+              "evidence_refs": [
+                "/events/27"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_047",
+            "time_ms": 90195,
+            "previous_event_id": "decision_record_046",
+            "task_state": "S4",
+            "unity_state": "S6",
+            "observation": {
+              "evidence_refs": [
+                "/events/28"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_048",
+            "time_ms": 94795,
+            "previous_event_id": "decision_record_047",
+            "task_state": "S4",
+            "unity_state": "S6",
+            "observation": {
+              "evidence_refs": [
+                "/events/29"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_049",
+            "time_ms": 96594,
+            "previous_event_id": "decision_record_048",
+            "task_state": "S4",
+            "unity_state": "S6",
+            "observation": {
+              "evidence_refs": [
+                "/events/30"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_050",
+            "time_ms": 117893,
+            "previous_event_id": "decision_record_049",
+            "task_state": "S4",
+            "unity_state": "S6",
+            "observation": {
+              "evidence_refs": [
+                "/events/31"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_051",
+            "time_ms": 117893,
+            "previous_event_id": "decision_record_050",
+            "task_state": "S4",
+            "unity_state": "S6",
+            "observation": {
+              "evidence_refs": [
+                "/states/22"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_052",
+            "time_ms": 119891,
+            "previous_event_id": "decision_record_051",
+            "task_state": "S4",
+            "unity_state": "S6",
+            "observation": {
+              "evidence_refs": [
+                "/events/32"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_053",
+            "time_ms": 121491,
+            "previous_event_id": "decision_record_052",
+            "task_state": "S4",
+            "unity_state": "S6",
+            "observation": {
+              "evidence_refs": [
+                "/events/33"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_054",
+            "time_ms": 121591,
+            "previous_event_id": "decision_record_053",
+            "task_state": "S4",
+            "unity_state": "E1",
+            "observation": {
+              "evidence_refs": [
+                "/states/7"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              },
+              "rule_checks": {
+                "R1": {
+                  "button": "BTN_CUTTING_OXYGEN_OFF",
+                  "correct_button": false,
+                  "physical_transition": true,
+                  "unity_transition": true
+                }
+              }
+            }
+          },
+          {
+            "id": "decision_record_055",
+            "time_ms": 121591,
+            "previous_event_id": "decision_record_054",
+            "task_state": "S4",
+            "unity_state": "E1",
+            "observation": {
+              "evidence_refs": [
+                "/states/15"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_056",
+            "time_ms": 125992,
+            "previous_event_id": "decision_record_055",
+            "task_state": "S4",
+            "unity_state": "E1",
+            "observation": {
+              "evidence_refs": [
+                "/events/34"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_057",
+            "time_ms": 128392,
+            "previous_event_id": "decision_record_056",
+            "task_state": "S4",
+            "unity_state": "E1",
+            "observation": {
+              "evidence_refs": [
+                "/events/35"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          },
+          {
+            "id": "decision_record_058",
+            "time_ms": 129892,
+            "previous_event_id": "decision_record_057",
+            "task_state": "S4",
+            "unity_state": "E1",
+            "observation": {
+              "evidence_refs": [
+                "/events/36"
+              ]
+            },
+            "inference": {
+              "expert_severity": "UNKNOWN",
+              "user_state": "UNKNOWN",
+              "status": "INSUFFICIENT_EVIDENCE",
+              "primary_rule": null,
+              "matched_rules": [],
+              "belief": {
+                "severity_candidates": [
+                  "UNKNOWN"
+                ],
+                "source": "INSUFFICIENT_EVIDENCE",
+                "hypotheses": []
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
